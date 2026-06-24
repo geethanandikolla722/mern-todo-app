@@ -7,10 +7,13 @@ const taskSchema = new mongoose.Schema({
     type: String,
     default: "Medium"
   },
-  
-  dueDate: {
-  type: Date
-},
+
+  dueDate: String,
+
+  category: {
+    type: String,
+    default: "Study"
+  },
 
   completed: {
     type: Boolean,

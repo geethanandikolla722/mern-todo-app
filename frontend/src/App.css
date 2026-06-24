@@ -189,3 +189,7 @@
 input::placeholder {
   color: red !important;
 }
+.task-card:hover {
+  transform: translateY(-3px);
+  transition: all 0.3s ease;
+}

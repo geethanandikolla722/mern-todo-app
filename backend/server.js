@@ -30,7 +30,8 @@ app.post("/tasks", async (req, res) => {
   const task = new Task({
     title: req.body.title,
     priority: req.body.priority,
-    dueDate: req.body.dueDate
+    dueDate: req.body.dueDate,
+    category: req.body.category,
   });
 
   const savedTask = await task.save();
