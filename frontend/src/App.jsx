@@ -25,7 +25,7 @@ useEffect(() => {
   localStorage.setItem("darkMode", darkMode);
 }, [darkMode]);
   const fetchTasks = async () => {
-    const res = await axios.get("http://localhost:5000/tasks");
+    const res = await axios.get("https://mern-todo-backend-5etk.onrender.com/tasks");
     setTasks(res.data);
   };
 
@@ -36,7 +36,7 @@ const addTask = async () => {
 }
 
   try {
-    await axios.post("http://localhost:5000/tasks", {
+    await axios.post("https://mern-todo-backend-5etk.onrender.com/tasks", {
       title,
       priority,
       dueDate,
@@ -56,7 +56,7 @@ const addTask = async () => {
 
   const deleteTask = async (id) => {
   try {
-    await axios.delete(`http://localhost:5000/tasks/${id}`);
+    await axios.delete(`https://mern-todo-backend-5etk.onrender.com/tasks/${id}`);
     toast.success("Task deleted successfully!");
     fetchTasks();
   } catch (error) {
@@ -68,7 +68,7 @@ const addTask = async () => {
 const toggleComplete = async (task) => {
   try {
     await axios.put(
-      `http://localhost:5000/tasks/${task._id}`,
+      `https://mern-todo-backend-5etk.onrender.com/tasks/${task._id}`,
       {
         completed: !task.completed,
       }
@@ -91,7 +91,7 @@ const saveEdit = async (id) => {
   }
 
   try {
-    await axios.put(`http://localhost:5000/tasks/${id}`, {
+    await axios.put(`https://mern-todo-backend-5etk.onrender.com/tasks/${id}`, {
       title: editTitle,
     });
     toast.success("Task updated successfully!");
